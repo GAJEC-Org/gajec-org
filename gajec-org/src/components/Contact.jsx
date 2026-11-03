@@ -1,8 +1,8 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "../assets/styles/components/Contact.css";
 import Icon from "./UI/Icon";
 
-const EMAIL = "hello@gajec.dev";
+const EMAIL = "gajec.org@gmail.com";
 const INITIAL = { name: "", email: "", subject: "", message: "" };
 
 const Contact = () => {

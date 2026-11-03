@@ -1,33 +1,13 @@
 const projects = [
   {
-    id: "campus-connect",
-    category: "Community Platform",
-    title: "Campus Connect",
+    id: "medisync-ai",
+    category: "Healthcare AI",
+    title: "MediSync AI",
     description:
-      "A unified digital space that makes campus collaboration feel effortless.",
-    stack: ["React", "Node.js", "PostgreSQL"],
-    accent: "#2b6dff",
-    github: "#",
-  },
-  {
-    id: "nexus-ai",
-    category: "Artificial Intelligence",
-    title: "Nexus AI",
-    description:
-      "An intelligent study companion built around the way students actually learn.",
-    stack: ["Python", "LLM", "FastAPI"],
-    accent: "#8b5cf6",
-    github: "#",
-  },
-  {
-    id: "ecotrack",
-    category: "Mobile Experience",
-    title: "EcoTrack",
-    description:
-      "Turning everyday environmental choices into visible collective progress.",
-    stack: ["Flutter", "Firebase", "Maps"],
-    accent: "#22c55e",
-    github: "#",
+      "An AI assistant that gives patients an initial assessment of their symptoms from text, images or voice, flags urgent cases, and routes them to the right doctor.",
+    stack: ["Python", "FastAPI", "Node.js", "Fastify", "MySQL", "MedGemma", "Whisper"],
+    accent: "#14b8a6",
+    github: "https://github.com/GAJEC/Medisync-AI",
   },
 ];
 

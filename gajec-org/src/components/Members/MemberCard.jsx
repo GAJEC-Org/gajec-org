@@ -1,5 +1,5 @@
-import React from "react";
 import Icon from "../UI/Icon";
+import useBlobImage from "../../hooks/useBlobImage";
 
 // A link only counts if it's a real URL (not empty or "#")
 const isLink = (url) => Boolean(url) && url !== "#";
@@ -7,6 +7,7 @@ const isLink = (url) => Boolean(url) && url !== "#";
 const MemberCard = ({ member, index, offset, onSelect, photo }) => {
   const dist = Math.abs(offset);
   const isActive = offset === 0;
+  const photoUrl = useBlobImage(photo);
 
   // Keep link clicks from also triggering the card's "select" click
   const stop = (e) => e.stopPropagation();
@@ -24,14 +25,21 @@ const MemberCard = ({ member, index, offset, onSelect, photo }) => {
       onClick={() => !isActive && onSelect(index)}
       aria-hidden={dist > 1}
     >
-      <div className="member-card__art">
+      <div className={`member-card__art ${photoUrl ? "has-photo" : ""}`}>
         <span className="member-card__index">
           {String(index + 1).padStart(2, "0")}
         </span>
-        {photo && (
-          <img src={photo} alt={member.name} className="member-card__photo" />
+        {photoUrl ? (
+          <img
+            src={photoUrl}
+            alt={member.name}
+            className="member-card__photo"
+            draggable={false}
+            onContextMenu={(e) => e.preventDefault()}
+          />
+        ) : (
+          <span className="member-card__initials">{member.initials}</span>
         )}
-        <span className="member-card__initials">{member.initials}</span>
 
         <div className="member-card__social">
           {isLink(member.github) && (

@@ -1,9 +1,9 @@
-import React from "react";
 import "../assets/styles/components/About.css";
 import Icon from "./UI/Icon";
 import members from "../data/members";
 import awards from "../data/awards";
 import certifications from "../data/certifications";
+import projects from "../data/projects";
 
 const PILLARS = [
   { n: "01", title: "Code", text: "Logic becomes possibility" },
@@ -15,11 +15,13 @@ const PILLARS = [
 const pad = (n) => String(n).padStart(2, "0");
 
 const STATS = [
-  { value: pad(members.length), label: "Developers" },
-  { value: "10+", label: "Projects" },
-  { value: pad(awards.length), label: "Awards" },
-  { value: pad(certifications.length), label: "Certifications" },
-];
+  { count: members.length, label: "Developers" },
+  { count: projects.length, label: "Projects" },
+  { count: awards.length, label: "Awards" },
+  { count: certifications.length, label: "Certifications" },
+]
+  .filter((s) => s.count > 0)
+  .map((s) => ({ value: pad(s.count), label: s.label }));
 
 const About = () => (
   <section id="about" className="section about">
@@ -46,7 +48,7 @@ const About = () => (
             We learn in public, challenge each other, and believe the best work
             happens when ambitious people build together.
           </p>
-          <a href="#members" className="about__link">
+          <a href="/members" className="about__link">
             Meet our collective <Icon name="arrow" size={14} />
           </a>
         </div>
@@ -67,7 +69,7 @@ const About = () => (
         </ul>
       </div>
 
-      <dl className="about__stats">
+      <dl className="about__stats" style={{ "--stat-cols": STATS.length }}>
         {STATS.map((s) => (
           <div key={s.label}>
             <dt>{s.value}</dt>

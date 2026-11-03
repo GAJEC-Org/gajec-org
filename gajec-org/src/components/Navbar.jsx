@@ -1,9 +1,10 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "../assets/styles/components/Navbar.css";
 import Icon from "./UI/Icon";
 import Button from "./UI/Button";
 import ThemeToggle from "./UI/ThemeToggle";
 import logo from "../assets/logos/gajec-official.png";
+import { sectionPath } from "../lib/sections";
 
 const LINKS = [
   { id: "about", label: "About" },
@@ -15,8 +16,8 @@ const LINKS = [
   { id: "certificates", label: "Find Certificate", href: "/certificates" },
 ];
 
-const Navbar = ({ scrollY = 0, activeId = "", home = true }) => {
-  const hrefFor = (link) => link.href || (home ? `#${link.id}` : `/#${link.id}`);
+const Navbar = ({ scrollY = 0, activeId = "" }) => {
+  const hrefFor = (link) => link.href || sectionPath(link.id);
   const isActive = (id) =>
     activeId === id || (id === "certificates" && activeId === "certificate");
   const [open, setOpen] = useState(false);
@@ -27,7 +28,7 @@ const Navbar = ({ scrollY = 0, activeId = "", home = true }) => {
       className={`navbar ${floating ? "navbar--floating" : ""} ${open ? "navbar--open" : ""}`}
     >
       <div className="navbar__inner">
-        <a href={home ? "#top" : "/"} className="navbar__brand" onClick={() => setOpen(false)}>
+        <a href="/" className="navbar__brand" onClick={() => setOpen(false)}>
           <img src={logo} alt="" width="34" height="34" />
           <span>GAJEC</span>
         </a>
@@ -49,7 +50,7 @@ const Navbar = ({ scrollY = 0, activeId = "", home = true }) => {
         <div className="navbar__actions">
           <ThemeToggle />
           <Button
-            href={home ? "#contact" : "/#contact"}
+            href={sectionPath("contact")}
             variant="light"
             icon="arrow"
             className="navbar__cta"

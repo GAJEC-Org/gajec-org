@@ -1,7 +1,7 @@
-import React from 'react';
 import '../../assets/styles/components/Works.css';
 import SectionTitle from '../UI/SectionTitle';
 import ProjectCard from './ProjectCard';
+import EmptyState from '../UI/EmptyState';
 import projects from '../../data/projects';
 
 const Works = () => (
@@ -12,6 +12,9 @@ const Works = () => (
         {projects.map((p, i) => (
           <ProjectCard key={p.id} project={p} index={i} featured={i === 0} />
         ))}
+        {projects.length === 0 && (
+          <EmptyState text="Our projects will be listed here soon." />
+        )}
       </div>
     </div>
   </section>

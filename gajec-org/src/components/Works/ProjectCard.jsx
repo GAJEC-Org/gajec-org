@@ -1,5 +1,6 @@
-import React from "react";
 import Icon from "../UI/Icon";
+
+const isLink = (url) => Boolean(url) && url !== "#";
 
 const ProjectCard = ({ project, index, featured = false }) => (
   <article
@@ -33,19 +34,28 @@ const ProjectCard = ({ project, index, featured = false }) => (
       <p className="project-card__category">{project.category}</p>
       <h3>{project.title}</h3>
       <p className="project-card__desc">{project.description}</p>
-      <div className="project-card__tags">
-        {project.stack.map((s) => (
-          <span key={s} className="tag">
-            {s}
+      {project.stack?.length > 0 && (
+        <div className="project-card__tags">
+          {project.stack.map((s) => (
+            <span key={s} className="tag">
+              {s}
+            </span>
+          ))}
+        </div>
+      )}
+      {isLink(project.github) && (
+        <a
+          href={project.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="project-card__link"
+        >
+          <span>
+            <Icon name="github" size={15} /> View on GitHub
           </span>
-        ))}
-      </div>
-      <a href={project.github} className="project-card__link">
-        <span>
-          <Icon name="github" size={15} /> View on GitHub
-        </span>
-        <Icon name="arrow" size={15} />
-      </a>
+          <Icon name="arrow" size={15} />
+        </a>
+      )}
     </div>
   </article>
 );

@@ -1,4 +1,3 @@
-import React from "react";
 import Icon from "../UI/Icon";
 
 const AwardCard = ({ award, index, featured = false }) => (

@@ -1,8 +1,8 @@
-import React from "react";
 import "../assets/styles/components/Hero.css";
 import Button from "./UI/Button";
 import Icon from "./UI/Icon";
 import AnimatedBackground from "./UI/AnimatedBackground";
+import projects from "../data/projects";
 
 const Hero = () => (
   <section id="top" className="hero">
@@ -27,10 +27,10 @@ const Hero = () => (
         </p>
 
         <div className="hero__actions">
-          <Button href="#works" icon="arrow">
+          <Button href="/works" icon="arrow">
             Explore Our Works
           </Button>
-          <Button href="#members" variant="ghost">
+          <Button href="/members" variant="ghost">
             Meet the Developers
           </Button>
         </div>
@@ -79,14 +79,14 @@ const Hero = () => (
         <div className="hero__badge hero__badge--stat">
           <Icon name="code" size={16} />
           <div>
-            <strong>10+</strong>
-            <span>SHIPPED PROJECTS</span>
+            <strong>{String(projects.length).padStart(2, "0")}</strong>
+            <span>{projects.length === 1 ? "PROJECT" : "PROJECTS"}</span>
           </div>
         </div>
       </div>
     </div>
 
-    <a href="#about" className="hero__scroll">
+    <a href="/about" className="hero__scroll">
       <span>Scroll to explore</span>
       <i />
     </a>

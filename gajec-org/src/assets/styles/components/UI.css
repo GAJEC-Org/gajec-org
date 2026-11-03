@@ -21,3 +21,35 @@
   border-color: var(--primary-soft);
   transform: translateY(-2px);
 }
+
+.empty-state {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 3.5rem 1.5rem;
+  text-align: center;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.empty-state__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 6px rgba(43, 109, 255, 0.15);
+  margin-bottom: 0.4rem;
+}
+.empty-state strong {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.empty-state p {
+  max-width: 36ch;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}

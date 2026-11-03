@@ -1,4 +1,4 @@
-import React from "react";
+import { useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -10,16 +10,13 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import CertificatePage from "./pages/CertificatePage";
 import CertificateSearch from "./pages/CertificateSearch";
-import useScrollPosition from "./hooks/UseScrollPosition";
-
-const SECTION_IDS = [
-  "about",
-  "members",
-  "works",
-  "awards",
-  "certifications",
-  "contact",
-];
+import useScrollPosition from "./hooks/useScrollPosition";
+import {
+  SECTION_IDS,
+  scrollToSection,
+  sectionFromPath,
+  sectionPath,
+} from "./lib/sections";
 
 // Pages outside the one-page home. nginx serves index.html for these paths.
 const route = (path) => {
@@ -29,22 +26,37 @@ const route = (path) => {
   return { page: "home" };
 };
 
+const upgradeHashUrl = () => {
+  const id = decodeURIComponent(window.location.hash.slice(1));
+  if (window.location.pathname === "/" && (id === "top" || SECTION_IDS.includes(id))) {
+    window.history.replaceState(null, "", sectionPath(id === "top" ? "" : id));
+  }
+};
+
 const App = () => {
-  const [current] = React.useState(() => route(window.location.pathname));
+  const [current] = useState(() => {
+    upgradeHashUrl();
+    return route(window.location.pathname);
+  });
   const home = current.page === "home";
   const { scrollY, activeId } = useScrollPosition(home ? SECTION_IDS : []);
 
-  // Auto Scroll towards the path na gusto nila puntahan
-  React.useEffect(() => {
-    if (!home || !window.location.hash) return undefined;
-    const target = () => document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
-    const go = () => target()?.scrollIntoView({ behavior: "smooth", block: "start" });
+  useEffect(() => {
+    const id = home ? sectionFromPath(window.location.pathname) : null;
+    if (!id) return undefined;
+
+    const go = () => scrollToSection(id);
     const raf = requestAnimationFrame(go);
     let userScrolled = false;
-    const onUserScroll = () => { userScrolled = true; };
+    const onUserScroll = () => {
+      userScrolled = true;
+    };
     const onLoad = () => {
-      const el = target();
-      if (!userScrolled && el && Math.abs(el.getBoundingClientRect().top - parseFloat(getComputedStyle(el).scrollMarginTop || 0)) > 4) go();
+      const el = document.getElementById(id);
+      if (!userScrolled && el) {
+        const offset = parseFloat(getComputedStyle(el).scrollMarginTop || 0);
+        if (Math.abs(el.getBoundingClientRect().top - offset) > 4) go();
+      }
     };
     window.addEventListener("wheel", onUserScroll, { passive: true, once: true });
     window.addEventListener("touchmove", onUserScroll, { passive: true, once: true });
@@ -60,12 +72,42 @@ const App = () => {
     };
   }, [home]);
 
+  useEffect(() => {
+    if (!home) return undefined;
+
+    const onClick = (e) => {
+      if (e.defaultPrevented || e.button !== 0) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = e.target.closest("a[href]");
+      if (!link || link.target === "_blank" || link.origin !== window.location.origin) return;
+      const id = sectionFromPath(link.pathname);
+      if (id === null) return;
+
+      e.preventDefault();
+      if (link.pathname !== window.location.pathname) {
+        window.history.pushState(null, "", sectionPath(id));
+      }
+      scrollToSection(id);
+    };
+    const onPopState = () => {
+      const id = sectionFromPath(window.location.pathname);
+      if (id !== null) scrollToSection(id);
+      else window.location.reload();
+    };
+
+    document.addEventListener("click", onClick);
+    window.addEventListener("popstate", onPopState);
+    return () => {
+      document.removeEventListener("click", onClick);
+      window.removeEventListener("popstate", onPopState);
+    };
+  }, [home]);
+
   return (
     <>
       <Navbar
         scrollY={scrollY}
         activeId={home ? activeId : current.page}
-        home={home}
       />
       <main>
         {current.page === "certificate" && <CertificatePage id={current.id} />}
@@ -82,7 +124,7 @@ const App = () => {
           </>
         )}
       </main>
-      <Footer home={home} />
+      <Footer />
     </>
   );
 };

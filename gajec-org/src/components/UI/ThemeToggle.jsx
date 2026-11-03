@@ -1,4 +1,3 @@
-import React from "react";
 import "../../assets/styles/components/UI.css";
 import Icon from "./Icon";
 import useTheme from "../../hooks/useTheme";

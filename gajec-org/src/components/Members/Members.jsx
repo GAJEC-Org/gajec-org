@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "../../assets/styles/components/Members.css";
 import SectionTitle from "../UI/SectionTitle";
 import Icon from "../UI/Icon";
@@ -6,21 +6,16 @@ import MemberCard from "./MemberCard";
 import members from "../../data/members";
 
 const photoModules = import.meta.glob(
-  "../../assets/images/members/*.{jpg,jpeg,png,webp}",
-  {
-    eager: true,
-    import: "default",
-  },
+  "../../assets/images/members/*.{jpg,jpeg,png,webp,avif}",
+  { eager: true, import: "default" },
 );
 const photos = Object.fromEntries(
-  Object.entries(photoModules).map(([path, url]) => [
-    path
-      .split("/")
-      .pop()
-      .replace(/\.\w+$/, ""),
-    url,
-  ]),
+  Object.entries(photoModules).map(([path, url]) => [path.split("/").pop(), url]),
 );
+
+const photoFor = (m) =>
+  (m.image && photos[m.image]) ||
+  Object.entries(photos).find(([file]) => file.replace(/\.\w+$/, "") === m.id)?.[1];
 
 const Members = () => {
   const [active, setActive] = useState(0);
@@ -49,7 +44,7 @@ const Members = () => {
                 index={i}
                 offset={offsetFor(i)}
                 onSelect={setActive}
-                photo={photos[m.id]}
+                photo={photoFor(m)}
               />
             ))}
           </div>

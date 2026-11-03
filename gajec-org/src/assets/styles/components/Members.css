@@ -60,8 +60,26 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.4;
-  mix-blend-mode: luminosity;
+  object-position: center 25%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.member-card__art.has-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(5, 7, 13, 0.55),
+    transparent 45%,
+    transparent 80%,
+    rgba(5, 7, 13, 0.35)
+  );
+  pointer-events: none;
+}
+.member-card__art.has-photo .member-card__index {
+  z-index: 1;
+  color: rgba(255, 255, 255, 0.8);
 }
 .member-card__index {
   position: absolute;

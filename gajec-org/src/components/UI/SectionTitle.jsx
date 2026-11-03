@@ -1,4 +1,3 @@
-import React from "react";
 
 const SectionTitle = ({ index, label, title, subtitle }) => (
   <header className="section-title">

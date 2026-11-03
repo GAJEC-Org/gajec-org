@@ -1,8 +1,8 @@
-import React from "react";
 import "../assets/styles/components/Footer.css";
 import Icon from "./UI/Icon";
 import ScrollToTop from "./UI/ScrollToTop";
 import logo from "../assets/logos/gajec-official.png";
+import { sectionPath } from "../lib/sections";
 
 const LINKS = [
   "About",
@@ -13,16 +13,16 @@ const LINKS = [
   "Contact",
 ];
 const SOCIALS = [
-  { icon: "github", label: "GitHub", href: "https://github.com/gajec" },
-  { icon: "linkedin", label: "LinkedIn", href: "#" },
-  { icon: "instagram", label: "Instagram", href: "#" },
-];
+  { icon: "github", label: "GitHub", href: "https://github.com/GAJEC" },
+  { icon: "linkedin", label: "LinkedIn", href: "" },
+  { icon: "instagram", label: "Instagram", href: "" },
+].filter((s) => s.href);
 
-const Footer = ({ home = true }) => (
+const Footer = () => (
   <footer className="footer">
     <div className="container">
       <div className="footer__top">
-        <a href={home ? "#top" : "/"} className="footer__brand">
+        <a href="/" className="footer__brand">
           <img src={logo} alt="" width="34" height="34" />
           <div>
             <strong>GAJEC</strong>
@@ -32,7 +32,7 @@ const Footer = ({ home = true }) => (
 
         <nav className="footer__links" aria-label="Footer">
           {LINKS.map((l) => (
-            <a key={l} href={`${home ? "" : "/"}#${l.toLowerCase()}`}>
+            <a key={l} href={sectionPath(l.toLowerCase())}>
               {l}
             </a>
           ))}

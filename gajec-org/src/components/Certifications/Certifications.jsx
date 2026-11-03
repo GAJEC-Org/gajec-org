@@ -1,13 +1,20 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import "../../assets/styles/components/Certifications.css";
 import SectionTitle from "../UI/SectionTitle";
 import CertificationCard from "./CertificationCard";
+import EmptyState from "../UI/EmptyState";
 import certifications, {
   certificationCategories,
 } from "../../data/certifications";
 
 const Certifications = () => {
   const [filter, setFilter] = useState("All");
+  const filters = [
+    "All",
+    ...certificationCategories.filter((cat) =>
+      certifications.some((c) => c.category === cat),
+    ),
+  ];
   const visible =
     filter === "All"
       ? certifications
@@ -23,12 +30,13 @@ const Certifications = () => {
           subtitle="Continuous learning, verified."
         />
 
-        <div
+        {certifications.length > 0 && (
+          <div
           className="certs__filters"
           role="tablist"
           aria-label="Filter certifications"
         >
-          {certificationCategories.map((c) => (
+          {filters.map((c) => (
             <button
               key={c}
               type="button"
@@ -40,16 +48,15 @@ const Certifications = () => {
               {c}
             </button>
           ))}
-        </div>
+          </div>
+        )}
 
         <div className="certs__grid">
           {visible.map((c) => (
             <CertificationCard key={c.id} cert={c} />
           ))}
-          {visible.length === 0 && (
-            <p className="certs__empty">
-              No certifications in this category yet.
-            </p>
+          {certifications.length === 0 && (
+            <EmptyState text="Our certifications will be added here soon." />
           )}
         </div>
       </div>

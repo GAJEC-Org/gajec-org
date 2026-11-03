@@ -97,7 +97,7 @@
 
 .about__stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(var(--stat-cols, 4), 1fr);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }

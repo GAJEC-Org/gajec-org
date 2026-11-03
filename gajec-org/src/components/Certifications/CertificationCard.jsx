@@ -1,5 +1,6 @@
-import React from "react";
 import Icon from "../UI/Icon";
+
+const isLink = (url) => Boolean(url) && url !== "#";
 
 const CertificationCard = ({ cert }) => (
   <article className="cert-card">
@@ -13,10 +14,19 @@ const CertificationCard = ({ cert }) => (
       {cert.issuer} · {cert.year}
     </p>
     <h3>{cert.title}</h3>
-    <p className="cert-card__id">Credential ID: {cert.credentialId}</p>
-    <a href={cert.link} className="cert-card__link">
-      View Certificate <Icon name="arrow" size={15} />
-    </a>
+    {cert.credentialId && (
+      <p className="cert-card__id">Credential ID: {cert.credentialId}</p>
+    )}
+    {isLink(cert.link) && (
+      <a
+        href={cert.link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="cert-card__link"
+      >
+        View Certificate <Icon name="arrow" size={15} />
+      </a>
+    )}
   </article>
 );
 
