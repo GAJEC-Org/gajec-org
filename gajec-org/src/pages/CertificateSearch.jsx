@@ -3,12 +3,24 @@ import "../assets/styles/components/CertificatePages.css";
 import SectionTitle from "../components/UI/SectionTitle";
 import Button from "../components/UI/Button";
 import Icon from "../components/UI/Icon";
-import { checkName, searchCertificates } from "../lib/certificates";
+import {
+  checkName,
+  extractCertificateId,
+  getCertificate,
+  searchCertificates,
+} from "../lib/certificates";
+import useTurnstile from "../hooks/useTurnstile";
+
+const SITE_KEY =
+  import.meta.env.VITE_TURNSTILE_SITE_KEY ||
+  (import.meta.env.DEV ? "1x00000000000000000000AA" : "");
 
 const CertificateSearch = () => {
   const [name, setName] = useState("");
   const [state, setState] = useState({ status: "idle" });
   const pending = useRef(null);
+  const turnstileRef = useRef(null);
+  const { token, reset: resetTurnstile, enabled: turnstileOn } = useTurnstile(turnstileRef, SITE_KEY);
 
   useEffect(() => {
     document.title = "Find your certificate · GAJEC";
@@ -18,17 +30,34 @@ const CertificateSearch = () => {
   const onSubmit = (e) => {
     e.preventDefault();
     const query = name.trim().replace(/\s+/g, " ");
-    const problem = checkName(query);
-    if (problem) return setState({ status: "invalid", message: problem });
+
+    const code = extractCertificateId(query);
+    if (!code) {
+      const problem = checkName(query);
+      if (problem) return setState({ status: "invalid", message: problem });
+      if (turnstileOn && !token) {
+        return setState({ status: "invalid", message: "Please wait for the human check to finish, then try again." });
+      }
+    }
 
     pending.current?.abort();
     const ctrl = new AbortController();
     pending.current = ctrl;
     setState({ status: "loading" });
-    searchCertificates(query, ctrl.signal)
+
+    const lookup = code
+      ? getCertificate(code, ctrl.signal).then((cert) => [cert])
+      : searchCertificates(query, token, ctrl.signal);
+
+    lookup
       .then((results) => setState({ status: "done", query, results }))
       .catch((err) => {
-        if (err.name !== "AbortError") setState({ status: "error", message: err.message });
+        if (err.name === "AbortError") return;
+        if (code && err.status === 404) setState({ status: "done", query, results: [] });
+        else setState({ status: "error", message: err.message });
+      })
+      .finally(() => {
+        if (!code) resetTurnstile();
       });
   };
 
@@ -41,12 +70,12 @@ const CertificateSearch = () => {
           index="—"
           label="Certificates"
           title="Find Your Certificate"
-          subtitle="Search with your full name."
+          subtitle="Search by name or certificate code."
         />
 
         <form className="certsearch__form" onSubmit={onSubmit} noValidate role="search">
           <label htmlFor="cert-name" className="certsearch__label mono">
-            Name on the certificate
+            Name or certificate code
           </label>
           <div className="certsearch__row">
             <input
@@ -55,7 +84,7 @@ const CertificateSearch = () => {
               name="name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. Juan Dela Cruz"
+              placeholder="e.g. Juan Dela Cruz, or a certificate code"
               autoComplete="name"
               maxLength={80}
               spellCheck={false}
@@ -68,9 +97,10 @@ const CertificateSearch = () => {
             </Button>
           </div>
           <p id="cert-name-hint" className="certsearch__hint">
-            Type at least your first and last name. Only certificates whose name contains every word you
-            type are shown.
+            Type your name, or paste a certificate code from your certificate link. Name searches show
+            certificates that contain every word you type, up to 5 an hour; code lookups are unlimited.
           </p>
+          {turnstileOn && <div ref={turnstileRef} className="certsearch__turnstile" />}
         </form>
 
         <div className="certsearch__results" aria-live="polite">

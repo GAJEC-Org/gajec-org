@@ -123,13 +123,16 @@ a.certpage__figure:hover {
 .certsearch__row input {
   flex: 1;
   min-width: 0;
-  height: 48px;
+  min-height: 52px;
   padding: 0 1rem;
   background: var(--surface);
   border: 1px solid var(--border-strong);
   border-radius: 10px;
   font-size: 1rem;
   transition: border-color 0.25s;
+}
+.certsearch__row .btn {
+  min-height: 52px;
 }
 .certsearch__row input::placeholder {
   color: var(--text-faint);
@@ -151,6 +154,14 @@ a.certpage__figure:hover {
   margin-top: 0.7rem;
   font-size: 0.8rem;
   color: var(--text-faint);
+}
+
+.certsearch__turnstile {
+  margin-top: 0.9rem;
+  min-height: 0;
+}
+.certsearch__turnstile:empty {
+  margin-top: 0;
 }
 
 .certsearch__results {

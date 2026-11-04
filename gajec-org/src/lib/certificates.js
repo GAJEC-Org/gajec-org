@@ -1,6 +1,12 @@
 // Backend Certificate Communication BOI
 export const CERTIFICATE_ID = /^g\d{1,8}a\d{9,11}j\d{4}ec$/;
 
+export function extractCertificateId(input) {
+  const m = String(input == null ? "" : input).match(/g\d{1,8}a\d{9,11}j\d{4}ec/i);
+  const id = m ? m[0].toLowerCase() : "";
+  return CERTIFICATE_ID.test(id) ? id : "";
+}
+
 export const certificateFiles = (id) => ({
   pdf: `/certificate/${id}.pdf`,
   download: `/certificate/${id}.pdf?download=1`,
@@ -23,9 +29,10 @@ async function request(path, options = {}) {
   const body = await res.json().catch(() => ({}));
   if (!res.ok) {
     const err = new Error(
-      res.status === 429
-        ? "Too many searches. Please wait a minute and try again."
-        : body.error || "Something went wrong. Please try again.",
+      body.error ||
+        (res.status === 429
+          ? "Too many searches. You can search up to 5 times an hour — please try again later."
+          : "Something went wrong. Please try again."),
     );
     err.status = res.status;
     throw err;
@@ -38,21 +45,20 @@ export async function getCertificate(id, signal) {
   return certificate;
 }
 
-export async function searchCertificates(name, signal) {
+export async function searchCertificates(name, token, signal) {
   const { results } = await request("/api/certificates/search", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name }),
+    body: JSON.stringify({ name, token }),
     signal,
   });
   return results || [];
 }
 
-// Dapat atleast First and Last Name: Same rule sa backend
 export function checkName(name) {
   const words = name.normalize("NFKD").split(/[^\p{L}\p{N}]+/u).filter(Boolean);
   if (name.length > 80) return "That name is too long.";
-  if (words.filter((w) => w.length >= 2).length < 2) return "Enter your first and last name.";
+  if (!words.some((w) => w.length >= 2)) return "Enter a name to search.";
   if (words.length > 6) return "Use at most 6 words of your name.";
   return "";
 }

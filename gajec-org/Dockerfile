@@ -13,6 +13,10 @@ RUN npm ci
 # Copy the source code
 COPY . .
 
+# Cloudflare Turnstile
+ARG VITE_TURNSTILE_SITE_KEY="0x4AAAAAAFy6OJ3NyOOAev8q"
+ENV VITE_TURNSTILE_SITE_KEY=$VITE_TURNSTILE_SITE_KEY
+
 # Build the production application
 RUN npm run build
 
