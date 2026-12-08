@@ -6,7 +6,7 @@ const MOUSE = 170;
 const LINK_SQ = LINK * LINK;
 const MOUSE_SQ = MOUSE * MOUSE;
 const BUCKETS = 8;
-const FRAME_MS = 1000 / 60;
+const FRAME_MS = 1000 / 30;
 
 const AnimatedBackground = () => {
   const canvasRef = useRef(null);
