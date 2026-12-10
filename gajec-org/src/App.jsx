@@ -8,8 +8,10 @@ import Awards from "./components/Awards/Awards";
 import Certifications from "./components/Certifications/Certifications";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import CodeFab from "./components/CodeFab";
 import CertificatePage from "./pages/CertificatePage";
 import CertificateSearch from "./pages/CertificateSearch";
+import CodeWithUs from "./pages/CodeWithUs";
 import useScrollPosition from "./hooks/useScrollPosition";
 import {
   SECTION_IDS,
@@ -23,6 +25,7 @@ const route = (path) => {
   const cert = path.match(/^\/certificate\/([^/]+)\/?$/);
   if (cert) return { page: "certificate", id: cert[1] };
   if (/^\/certificates\/?$/.test(path)) return { page: "certificates" };
+  if (/^\/code-with-us\/?$/.test(path)) return { page: "code-with-us" };
   return { page: "home" };
 };
 
@@ -112,6 +115,7 @@ const App = () => {
       <main>
         {current.page === "certificate" && <CertificatePage id={current.id} />}
         {current.page === "certificates" && <CertificateSearch />}
+        {current.page === "code-with-us" && <CodeWithUs />}
         {home && (
           <>
             <Hero />
@@ -125,6 +129,7 @@ const App = () => {
         )}
       </main>
       <Footer />
+      {current.page !== "code-with-us" && <CodeFab />}
     </>
   );
 };

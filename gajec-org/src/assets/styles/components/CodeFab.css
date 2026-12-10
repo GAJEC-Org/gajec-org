@@ -1,0 +1,112 @@
+.codefab {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 999px;
+}
+.codefab__logo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  box-shadow:
+    0 14px 34px -12px rgba(0, 0, 0, 0.55),
+    0 0 0 4px var(--glow);
+  transition:
+    transform 0.4s var(--ease),
+    border-color 0.25s;
+}
+/* soft pulse that nudges people to click */
+.codefab__logo::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--cyan);
+  border-radius: 50%;
+  opacity: 0;
+  animation: codefabPulse 2.8s ease-out 1.2s infinite;
+  pointer-events: none;
+}
+@keyframes codefabPulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+.codefab:hover .codefab__logo,
+.codefab:focus-visible .codefab__logo {
+  border-color: var(--primary-soft);
+  transform: translateY(-3px) scale(1.05);
+}
+.codefab:focus-visible {
+  outline: 2px solid var(--primary-soft);
+  outline-offset: 4px;
+}
+.codefab__label {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.6rem 1rem;
+  white-space: nowrap;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translateX(10px);
+  pointer-events: none;
+  transition:
+    opacity 0.25s,
+    transform 0.4s var(--ease);
+}
+.codefab__label strong {
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.codefab__label small {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+.codefab:hover .codefab__label,
+.codefab:focus-visible .codefab__label {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .codefab__label {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .codefab__logo {
+    width: 54px;
+    height: 54px;
+  }
+  .codefab__logo img {
+    width: 32px;
+    height: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .codefab__logo::after {
+    animation: none;
+  }
+  .codefab__logo,
+  .codefab__label {
+    transition: none;
+  }
+}

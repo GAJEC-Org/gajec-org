@@ -3,6 +3,15 @@ import obfuscator from 'rollup-plugin-obfuscator'
 import { defineConfig } from 'vite'
 
 const backend = process.env.BACKEND_URL || 'http://localhost:3000'
+// Code runner used by the "Code With Us" page (any Judge0-compatible API).
+const judge = process.env.JUDGE_URL || 'https://ce.judge0.com'
+
+const proxy = {
+  '/api': { target: backend, changeOrigin: true },
+  // Seserve nya pdf o png lang (Limited File Extension baka meron mag post ng XSS Payload)
+  '^/certificate/[^/]+\\.(pdf|png)$': { target: backend, changeOrigin: true },
+  '/judge': { target: judge, changeOrigin: true, rewrite: (path) => path.replace(/^\/judge/, '') },
+}
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -39,11 +48,6 @@ export default defineConfig({
   build: {
     sourcemap: false,
   },
-  server: {
-    proxy: {
-      '/api': { target: backend, changeOrigin: true },
-      // Seserve nya pdf o png lang (Limited File Extension baka meron mag post ng XSS Payload)
-      '^/certificate/[^/]+\\.(pdf|png)$': { target: backend, changeOrigin: true },
-    },
-  },
+  server: { proxy },
+  preview: { proxy },
 })

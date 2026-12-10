@@ -14,6 +14,20 @@ const PATHS = {
   ),
   left: <path d="M15 18l-6-6 6-6" />,
   right: <path d="M9 18l6-6-6-6" />,
+  down: <path d="M6 9l6 6 6-6" />,
+  play: <path d="M7 4.5v15l12-7.5z" />,
+  copy: (
+    <>
+      <rect x="9" y="9" width="13" height="13" rx="2" />
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+    </>
+  ),
+  reset: (
+    <>
+      <path d="M1 4v6h6" />
+      <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+    </>
+  ),
   code: (
     <>
       <path d="M16 18l6-6-6-6" />

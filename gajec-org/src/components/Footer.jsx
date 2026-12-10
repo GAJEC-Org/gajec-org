@@ -36,6 +36,7 @@ const Footer = () => (
               {l}
             </a>
           ))}
+          <a href="/code-with-us">Code With Us</a>
           <a href="/certificates">Find Certificate</a>
         </nav>
 
